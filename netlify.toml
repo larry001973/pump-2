@@ -1,0 +1,18 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[functions."og-image"]
+  included_files = ["fonts/Geist-Variable.ttf"]
+
+[[edge_functions]]
+  function = "social-meta"
+  path = "/"
+
+[[redirects]]
+  from = "/og-image"
+  to = "/.netlify/functions/og-image"
+  status = 200
